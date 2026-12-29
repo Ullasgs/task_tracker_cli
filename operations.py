@@ -25,7 +25,7 @@ def add_task(task):
     new_task = {
                 "id": int(id),
                 "description": f"{task}",
-                "status": "to-do",
+                "status": "todo",
                 "createdAt" : cur_time,
                 "updatedAt" : cur_time,
             }
@@ -33,7 +33,6 @@ def add_task(task):
     with open("tasks.json","w", encoding="utf-8") as f:
         json.dump(data, f, indent = 4)
     return
-
 
 def update_task(id, desc):
     data = []
@@ -53,3 +52,36 @@ def update_task(id, desc):
         if found == 0:
             print(f"No task with id {id}")
     return
+
+def delete_task(id):
+    data = []
+    with open("tasks.json","r") as f:
+        data = json.load(f)
+        found=0
+        for i in data:
+            if i["id"] == id :
+                found = 1
+                data.remove(i)
+                with open("tasks.json","w") as f:
+                    json.dump(data,f,indent=4)
+                print(f"Task {id} deleted.")
+                break
+        if found == 0:
+            print(f"No task with id {id}")
+    return
+
+def list_tasks(status=""):
+    if(status==""):
+        with open("tasks.json","r") as f:
+            data = json.load(f)
+            print("List of all tasks: ")
+            for i in data:
+                print(f"{i["id"]}: {i["description"]}, Status: {i["status"]} \nCreated at: {i["createdAt"]}, Last update at: {i["updatedAt"]} ")
+    else: 
+        with open("tasks.json","r") as f:
+            data = json.load(f)
+            print(f"List of tasks that are marked {status}: ")
+            for i in data:
+                if i["status"]==status:
+                    print(f"{i["id"]}: {i["description"]}\nStatus: {i["status"]}, Created at: {i["createdAt"]}, Last update at: {i["updatedAt"]} ")
+            
