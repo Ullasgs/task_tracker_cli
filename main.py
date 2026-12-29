@@ -83,14 +83,22 @@ elif action == "mark-done":
     done(int(operation[1]))
 
 elif action == "help":
-    print("The supported commands are:")
-    print("add: task-cli add \"Name of the task\"")
-    print("update: task-cli update <id> \"<description to be updated>\"")
-    print("mark-in-progress: task-cli mark-in-progress <id>")
-    print("mark-done: task-cli mark-done <id>")
-    print("delete: task-cli delete <id>")
-    print("list: task-cli list <optional filter>")
-    print("the optional filters (\"done\",\"todo\",\"in-progress\")")
+    print("\nTo view all available commands: task-cli help")
+    print("To add tasks: task-cli add \"Name of the task\"")
+    print("To list tasks (and get their IDs): task-cli list \n")
+
+    print("To list tasks by status:")
+    print("task-cli list done")
+    print("task-cli list todo")
+    print("task-cli list in-progress\n")
+
+    print("To update tasks: task-cli update <id> \"Updated name\"")
+    print("To delete tasks: task-cli delete <id>\n")
+
+    print("To update status of a task:")
+    print("task-cli mark-done <id>")
+    print("task-cli mark-in-progress <id>")
+    print("task-cli mark-todo <id>")
 
 elif action == "mark-todo":
     # check if inputs are correct 

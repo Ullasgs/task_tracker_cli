@@ -28,7 +28,7 @@ To add tasks:
 task-cli add "Name of the task"
 ```
 
-To list tasks (and to get its IDs):
+To list tasks (and get their IDs):
 
 ```bash
 # to list all tasks
