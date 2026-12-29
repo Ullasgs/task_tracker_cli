@@ -1,3 +1,0 @@
-DateTime==6.0
-pytz==2026.6
-zope.interface==8.7
