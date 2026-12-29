@@ -58,5 +58,3 @@ task-cli mark-done <id>
 task-cli mark-in-progress <id>
 task-cli mark-todo <id>
 ```
-
-https://roadmap.sh/projects/task-tracker

@@ -92,6 +92,20 @@ elif action == "help":
     print("list: task-cli list <optional filter>")
     print("the optional filters (\"done\",\"todo\",\"in-progress\")")
 
+elif action == "mark-todo":
+    # check if inputs are correct 
+    if len(operation)!=2:
+        print("Incorrect inputs given, Enter task-cli help for more info") 
+        exit()
+    # check if id is valid
+    try:
+        id = int(operation[1])
+    except ValueError:
+        print("Incorrect inputs given, Enter task-cli help for more info") 
+        exit()
+    
+    todo(int(operation[1]))
+
 
 else:
     print("Incorrect inputs given, Enter task-cli help for more info")

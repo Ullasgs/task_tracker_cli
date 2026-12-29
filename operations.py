@@ -125,3 +125,23 @@ def done(id):
         if found == 0:
             print(f"No task with id {id}")
     return
+
+def todo(id):
+    
+    data = []
+    with open("tasks.json","r") as f:
+        data = json.load(f)
+
+        found=0
+        for i in data:
+            if i["id"] == id:
+                found = 1
+                i["status"] = "todo"
+                i["updatedAt"] = datetime.datetime.now().strftime("%d/%b/%Y, %H:%M:%S")
+                with open("tasks.json","w") as f:
+                    json.dump(data,f,indent=4)
+                print(f"Status of task-{id} updated.")
+                break
+        if found == 0:
+            print(f"No task with id {id}")
+    return
