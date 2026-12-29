@@ -40,7 +40,7 @@ elif action == "delete":
         delete_task(int(operation[1]))
 
 elif action == "list":
-    status = ["done", "to-do", "in-progress"]
+    status = ["done", "todo", "in-progress"]
     if len(operation) > 2:
         print("Incorrect inputs given, Enter task-cli help for more info")
         exit()
@@ -51,6 +51,31 @@ elif action == "list":
         else :
             print("Please choose a status out of: done, todo, in-progress")
 
+elif action == "mark-in-progress":
+    # check if id is valid
+    try:
+        id = int(operation[1])
+    except ValueError:
+        print("Incorrect inputs given, Enter task-cli help for more info") 
+        exit()
+    # check if inputs are correct 
+    if len(operation)!=2:
+        print("Incorrect inputs given, Enter task-cli help for more info") 
+        exit()
+    in_progress(int(operation[1]))
+
+elif action == "mark-done":
+    # check if id is valid
+    try:
+        id = int(operation[1])
+    except ValueError:
+        print("Incorrect inputs given, Enter task-cli help for more info") 
+        exit()
+    # check if inputs are correct 
+    if len(operation)!=2:
+        print("Incorrect inputs given, Enter task-cli help for more info") 
+        exit()
+    done(int(operation[1]))
 
 else:
     print("Incorrect inputs given, Enter task-cli help for more info")
